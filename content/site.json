@@ -257,7 +257,7 @@
       "group": "sewn",
       "status": "available",
       "price": "2 000 ₽",
-      "photo": "/img/catalog-phone-bag.jpg",
+      "photo": "/img/catalog-phone-bag-sasha.jpg",
       "text": "Компактная сумка из шнура с карманом и длинным ремешком. Можно выбрать цвет.",
       "material": "хлопковый шнур, шитьё на машинке",
       "size": "около 18 × 12 см, ремешок 120 см",
@@ -265,7 +265,10 @@
         {
           "name": "жёлтый",
           "hex": "#E3A92B",
-          "photo": "/img/catalog-phone-bag.jpg"
+          "photo": "/img/catalog-phone-bag-sasha.jpg",
+          "extra": [
+            "/img/catalog-phone-bag.jpg"
+          ]
         },
         {
           "name": "бордо",
