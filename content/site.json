@@ -273,12 +273,12 @@
         {
           "name": "бордо",
           "hex": "#6B2737",
-          "photo": "/img/catalog-phone-bag-2.jpg"
+          "photo": "/img/catalog-phone-bag-bordeaux.jpg"
         },
         {
           "name": "серый",
           "hex": "#7A766C",
-          "photo": "/img/catalog-phone-bag-2.jpg"
+          "photo": "/img/catalog-phone-bag-grey.jpg"
         }
       ],
       "video": "/video/catalog-phone-bag.mp4"
