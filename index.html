@@ -292,12 +292,13 @@ dialog.view .x { position: absolute; top: 12px; right: 12px; }
 .about .note-i { display: block; margin-top: .8em; font-size: 1.9em; }
 
 /* как заказать */
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 44px); margin: clamp(26px, 4vh, 44px) 0 0; padding: 0; list-style: none; counter-reset: s; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 3vw, 44px); margin: clamp(26px, 4vh, 44px) 0 0; padding: 0; list-style: none; counter-reset: s; }
 .steps li { position: relative; counter-increment: s; }
 .steps li::before { content: ""; display: block; width: 84px; aspect-ratio: 1; background: var(--d) center / cover; box-shadow: 0 0 0 1px var(--grout); }
-.steps li::after { content: counter(s); position: absolute; top: 0; left: 0; width: 84px; height: 84px; display: grid; place-items: center; font: 600 2rem/1 var(--display); color: var(--navy); background: radial-gradient(circle, var(--tile) 0 24px, var(--blue) 24px 25.5px, transparent 26px); }
+.steps li::after { content: counter(s); position: absolute; top: 0; left: 0; width: 84px; height: 84px; display: grid; place-items: center; font: 600 2rem/1 var(--display); font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1; color: var(--navy); background: radial-gradient(circle, var(--tile) 0 24px, var(--blue) 24px 25.5px, transparent 26px); }
 .steps h3 { font-size: 1.6rem; margin: .6em 0 .3em; }
 .steps p { font-size: .95em; }
+@media (max-width: 1100px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* отзывы */
 .reviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: clamp(14px, 2vw, 26px); margin-top: clamp(26px, 4vh, 44px); }
@@ -598,7 +599,7 @@ CONFIG.facts = CONFIG.facts || []; CONFIG.terms = CONFIG.terms || [];
 const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const pic = f => esc(String(f).replace(/^\//, ''));
 /* у этих фото рядом лежит лёгкая копия .avif; новые фото из админки уже приходят в webp */
-const AVIF = new Set(["alexandra", "catalog-bag-navy", "catalog-bag-shell", "catalog-basket-blue", "catalog-basket-flowers", "catalog-basket-yellow", "catalog-baskets-lids", "catalog-basket-lid-s", "catalog-basket-lid-m", "catalog-basket-lid-l", "catalog-bear", "catalog-bonnet", "catalog-bonnet-3", "catalog-bonnet-4", "catalog-bag-bordeaux", "catalog-bag-bordeaux-2", "catalog-collar", "catalog-collar-l", "catalog-collar-l-2", "catalog-collar-l-3", "catalog-trays", "catalog-phone-bag-2", "catalog-cuffs", "catalog-earrings", "catalog-earrings-2", "catalog-earrings-3", "catalog-earrings-4", "catalog-egg-bunny", "catalog-fluffy-bag", "catalog-frog", "catalog-mushroom", "catalog-phone-bag", "catalog-rugs"]);
+const AVIF = new Set(["alexandra", "catalog-bag-navy", "catalog-bag-shell", "catalog-basket-blue", "catalog-basket-flowers", "catalog-basket-yellow", "catalog-baskets-lids", "catalog-basket-lid-s", "catalog-basket-lid-m", "catalog-basket-lid-l", "catalog-bear", "catalog-bonnet", "catalog-bonnet-3", "catalog-bonnet-4", "catalog-bag-bordeaux", "catalog-bag-bordeaux-2", "catalog-collar", "catalog-collar-l-2", "catalog-collar-l-3", "catalog-trays", "catalog-phone-bag-2", "catalog-cuffs", "catalog-earrings", "catalog-earrings-2", "catalog-earrings-3", "catalog-earrings-4", "catalog-egg-bunny", "catalog-fluffy-bag", "catalog-frog", "catalog-mushroom", "catalog-phone-bag", "catalog-rugs"]);
 const photo = (f, attrs) => { const p = pic(f), b = p.replace(/^img\//, '').replace(/\.jpg$/, '');
   return p.endsWith('.jpg') && AVIF.has(b) ? `<picture><source srcset="img/${b}.avif" type="image/avif"><img src="${p}" ${attrs}></picture>` : `<img src="${p}" ${attrs}>`; };
 const BADGE = { sold: 'Продано', order: 'Под заказ' };
@@ -666,7 +667,7 @@ root.style.setProperty('--wall', wall(.38)); root.style.setProperty('--wall-full
 [0, 90, 180, 270].forEach((r, i) => root.style.setProperty('--c' + (i + 1), corner(r)));
 const dress = () => $$('[data-d]').forEach(e => e.style.setProperty('--d', T[+e.dataset.d % T.length]));
 $$('.band').forEach((b, j) => b.innerHTML = Array.from({ length: 18 }, (_, i) => `<i style="--d:${T[(i + j * 2) % T.length]};--n:${i}"></i>`).join(''));
-$$('.steps li').forEach((li, i) => li.style.setProperty('--d', T[[2, 4, 5][i]]));
+$$('.steps li').forEach((li, i) => li.style.setProperty('--d', T[[2, 4, 5, 1][i % 4]]));
 
 /* --- Telegram: прямые ссылки работают и на десктопе, и на телефоне --- */
 function telegramUrl(text) {
