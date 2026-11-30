@@ -134,10 +134,7 @@
         },
         {
           "name": "L",
-          "photo": "/img/catalog-collar-l-real.jpg",
-          "extra": [
-            "/img/catalog-collar-l-3.jpg"
-          ],
+          "photo": "/img/catalog-collar-l-3.jpg",
           "price": "3 500 ₽"
         }
       ]
