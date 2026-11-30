@@ -55,7 +55,7 @@
         {
           "name": "бордо",
           "hex": "#6B2737",
-          "photo": "/img/catalog-bag-bordeaux.jpg",
+          "photo": "/img/catalog-bag-bordeaux-v2.jpg",
           "extra": [
             "/img/catalog-bag-bordeaux-2.jpg"
           ]
@@ -134,7 +134,7 @@
         },
         {
           "name": "L",
-          "photo": "/img/catalog-collar-l-2.jpg",
+          "photo": "/img/catalog-collar-l-real.jpg",
           "extra": [
             "/img/catalog-collar-l-3.jpg"
           ],
@@ -169,7 +169,7 @@
       "photo": "/img/catalog-trays.jpg",
       "text": "Круглые подставки из шнура с блестящей нитью. Разные цвета.",
       "video": "/video/catalog-trays.mp4",
-      "price": "700 ₽ за 2 шт."
+      "price": "2 700 ₽"
     },
     {
       "name": "Лягушонок",
