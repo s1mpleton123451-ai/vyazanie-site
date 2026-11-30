@@ -83,6 +83,16 @@ collections:
                   - { name: hex, label: Цвет кружочка, widget: color }
                   - { name: photo, label: Главное фото этого цвета, widget: image }
                   - { name: extra, label: Ещё фото этого цвета, widget: list, required: false, field: { name: photo, label: Фото, widget: image } }
+              - name: sizes
+                label: Размеры (кнопки S / M / L в окне вещи)
+                widget: list
+                required: false
+                hint: 'Необязательно. Если у вещи несколько размеров с разной ценой. Фото можно не указывать — тогда покажется общее'
+                fields:
+                  - { name: name, label: Размер, widget: string, hint: 'Например S, M или L' }
+                  - { name: price, label: Цена этого размера, widget: string, required: false, hint: 'Например «1 800 ₽»' }
+                  - { name: photo, label: Фото этого размера, widget: image, required: false }
+                  - { name: extra, label: Ещё фото этого размера, widget: list, required: false, field: { name: photo, label: Фото, widget: image } }
               - { name: video, label: Видео (без звука), widget: file, required: false, hint: 'Необязательно. MP4, вертикальное. Рядом нужна обложка с тем же именем и -poster.jpg — её делает Никита' }
           - name: facts
             label: Короткие факты на первом экране

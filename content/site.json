@@ -32,7 +32,6 @@
       "text": "Пушистый светло-серый чепчик с длинными завязками.",
       "material": "норковая пряжа",
       "extra": [
-        "/img/catalog-bonnet-2.jpg",
         "/img/catalog-bonnet-3.jpg",
         "/img/catalog-bonnet-4.jpg"
       ]
@@ -171,11 +170,25 @@
       "name": "Корзины с крышками",
       "group": "sewn",
       "status": "available",
-      "price": "S — 1 800 ₽, M — 2 300 ₽, L — 3 000 ₽",
+      "price": "от 1 800 ₽",
       "photo": "/img/catalog-baskets-lids.jpg",
       "text": "Сшиты на швейной машинке из шнура. Три размера, крышка с бусиной или петлёй.",
       "material": "хлопковый шнур, шитьё на машинке",
-      "size": "три размера: S, M и L"
+      "size": "три размера: S, M и L",
+      "sizes": [
+        {
+          "name": "S",
+          "price": "1 800 ₽"
+        },
+        {
+          "name": "M",
+          "price": "2 300 ₽"
+        },
+        {
+          "name": "L",
+          "price": "3 000 ₽"
+        }
+      ]
     },
     {
       "name": "Голубая корзина",
