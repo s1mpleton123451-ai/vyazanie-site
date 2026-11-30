@@ -121,7 +121,7 @@
       "name": "Ажурный воротник",
       "group": "knit",
       "status": "available",
-      "price": "M — 3 000 ₽",
+      "price": "от 3 000 ₽",
       "photo": "/img/catalog-collar.jpg",
       "text": "Съёмный воротник молочного цвета с завязками. Преображает платье, свитер или кардиган.",
       "material": "хлопковая пряжа",
@@ -138,7 +138,8 @@
           "extra": [
             "/img/catalog-collar-l-2.jpg",
             "/img/catalog-collar-l-3.jpg"
-          ]
+          ],
+          "price": "3 500 ₽"
         }
       ]
     },
@@ -168,7 +169,8 @@
       "status": "available",
       "photo": "/img/catalog-trays.jpg",
       "text": "Круглые подставки из шнура с блестящей нитью. Разные цвета.",
-      "video": "/video/catalog-trays.mp4"
+      "video": "/video/catalog-trays.mp4",
+      "price": "700 ₽ за 2 шт."
     },
     {
       "name": "Лягушонок",
