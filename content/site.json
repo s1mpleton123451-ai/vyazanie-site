@@ -34,7 +34,8 @@
       "extra": [
         "/img/catalog-bonnet-3.jpg",
         "/img/catalog-bonnet-4.jpg"
-      ]
+      ],
+      "video": "/video/catalog-bonnet.mp4"
     },
     {
       "name": "Сумка «Ракушки»",
@@ -120,11 +121,26 @@
       "name": "Ажурный воротник",
       "group": "knit",
       "status": "available",
-      "price": "3 000 ₽",
+      "price": "M — 3 000 ₽",
       "photo": "/img/catalog-collar.jpg",
       "text": "Съёмный воротник молочного цвета с завязками. Преображает платье, свитер или кардиган.",
       "material": "хлопковая пряжа",
-      "size": "ширина около 30 см, с завязками"
+      "size": "два размера: M и L",
+      "sizes": [
+        {
+          "name": "M",
+          "price": "3 000 ₽",
+          "photo": "/img/catalog-collar.jpg"
+        },
+        {
+          "name": "L",
+          "photo": "/img/catalog-collar-l.jpg",
+          "extra": [
+            "/img/catalog-collar-l-2.jpg",
+            "/img/catalog-collar-l-3.jpg"
+          ]
+        }
+      ]
     },
     {
       "name": "Пасхальный зайчик",
@@ -145,6 +161,14 @@
       "text": "Круглые коврики из натурального джута с ажурным краем, несколько размеров.",
       "material": "джутовый шнур",
       "size": "диаметры 15, 20 и 25 см"
+    },
+    {
+      "name": "Подставки для аксессуаров",
+      "group": "sewn",
+      "status": "available",
+      "photo": "/img/catalog-trays.jpg",
+      "text": "Круглые подставки из шнура с блестящей нитью. Разные цвета.",
+      "video": "/video/catalog-trays.mp4"
     },
     {
       "name": "Лягушонок",
@@ -240,7 +264,25 @@
       "photo": "/img/catalog-phone-bag.jpg",
       "text": "Компактная сумка из шнура с карманом и длинным ремешком. Можно выбрать цвет.",
       "material": "хлопковый шнур, шитьё на машинке",
-      "size": "около 18 × 12 см, ремешок 120 см"
+      "size": "около 18 × 12 см, ремешок 120 см",
+      "colors": [
+        {
+          "name": "жёлтый",
+          "hex": "#E3A92B",
+          "photo": "/img/catalog-phone-bag.jpg"
+        },
+        {
+          "name": "бордо",
+          "hex": "#6B2737",
+          "photo": "/img/catalog-phone-bag-2.jpg"
+        },
+        {
+          "name": "серый",
+          "hex": "#7A766C",
+          "photo": "/img/catalog-phone-bag-2.jpg"
+        }
+      ],
+      "video": "/video/catalog-phone-bag.mp4"
     }
   ],
   "reviews": []
