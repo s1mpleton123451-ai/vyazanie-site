@@ -48,6 +48,20 @@
       "video": "/video/catalog-bonnet.mp4"
     },
     {
+      "name": "Серьги-кольца",
+      "group": "knit",
+      "status": "available",
+      "price": "1 200 ₽",
+      "photo": "/img/catalog-earrings-3.jpg",
+      "text": "Большие лёгкие кольца, обвязанные крючком оливковой нитью.",
+      "material": "хлопковая нить на металлической основе",
+      "size": "диаметр около 6 см",
+      "extra": [
+        "/img/catalog-earrings-4.jpg",
+        "/img/catalog-earrings.jpg"
+      ]
+    },
+    {
       "name": "Сумка «Ракушки»",
       "group": "knit",
       "status": "order",
@@ -70,20 +84,6 @@
             "/img/catalog-bag-bordeaux-hand.jpg"
           ]
         }
-      ]
-    },
-    {
-      "name": "Серьги-кольца",
-      "group": "knit",
-      "status": "available",
-      "price": "1 200 ₽",
-      "photo": "/img/catalog-earrings-3.jpg",
-      "text": "Большие лёгкие кольца, обвязанные крючком оливковой нитью.",
-      "material": "хлопковая нить на металлической основе",
-      "size": "диаметр около 6 см",
-      "extra": [
-        "/img/catalog-earrings-4.jpg",
-        "/img/catalog-earrings.jpg"
       ]
     },
     {
