@@ -24,6 +24,17 @@
   ],
   "items": [
     {
+      "name": "Серый кардиган",
+      "group": "knit",
+      "status": "order",
+      "price": "7 000 ₽",
+      "photo": "/img/catalog-cardigan.jpg",
+      "text": "Ажурный кардиган крючком из круглых мотивов, свободный рукав до локтя. Изготовление под заказ.",
+      "extra": [
+        "/img/catalog-cardigan-back.jpg"
+      ]
+    },
+    {
       "name": "Норковый чепчик",
       "group": "knit",
       "status": "order",
