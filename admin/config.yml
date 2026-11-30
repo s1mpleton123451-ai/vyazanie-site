@@ -73,6 +73,17 @@ collections:
                 widget: list
                 required: false
                 field: { name: photo, label: Фото, widget: image }
+              - name: colors
+                label: Цвета (кружочки в окне вещи)
+                widget: list
+                required: false
+                hint: 'Необязательно. Если у вещи два цвета и больше: у каждого свой кружочек и свои фото. Первый цвет — тот, что на главном фото'
+                fields:
+                  - { name: name, label: Название цвета, widget: string, hint: 'Например «оливковый» или «бордо»' }
+                  - { name: hex, label: Цвет кружочка, widget: color }
+                  - { name: photo, label: Главное фото этого цвета, widget: image }
+                  - { name: extra, label: Ещё фото этого цвета, widget: list, required: false, field: { name: photo, label: Фото, widget: image } }
+              - { name: video, label: Видео (без звука), widget: file, required: false, hint: 'Необязательно. MP4, вертикальное. Рядом нужна обложка с тем же именем и -poster.jpg — её делает Никита' }
           - name: facts
             label: Короткие факты на первом экране
             widget: list
