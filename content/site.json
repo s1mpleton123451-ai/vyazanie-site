@@ -178,15 +178,27 @@
       "sizes": [
         {
           "name": "S",
-          "price": "1 800 ₽"
+          "price": "1 800 ₽",
+          "photo": "/img/catalog-basket-lid-s.jpg",
+          "extra": [
+            "/img/catalog-baskets-lids.jpg"
+          ]
         },
         {
           "name": "M",
-          "price": "2 300 ₽"
+          "price": "2 300 ₽",
+          "photo": "/img/catalog-basket-lid-m.jpg",
+          "extra": [
+            "/img/catalog-baskets-lids.jpg"
+          ]
         },
         {
           "name": "L",
-          "price": "3 000 ₽"
+          "price": "3 000 ₽",
+          "photo": "/img/catalog-basket-lid-l.jpg",
+          "extra": [
+            "/img/catalog-baskets-lids.jpg"
+          ]
         }
       ]
     },
