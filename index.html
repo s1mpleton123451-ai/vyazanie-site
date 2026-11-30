@@ -437,7 +437,17 @@ footer small { display: block; margin-top: 3em; font-size: .82em; opacity: .8; }
 .guitar .now b { display: block; font-family: var(--display); font-size: 1.25em; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 footer .credits { display: block; max-width: 640px; margin: 18px auto 0; opacity: .6; font-size: .72em; line-height: 1.5; }
 footer .credits a { color: inherit; }
-@media (min-width: 900px) and (hover: hover) { .guitar button { width: 64px; height: 64px; } .guitar button svg { width: 30px; height: 30px; } .guitar .next { width: 46px; height: 46px; } .guitar .next svg { width: 20px; height: 20px; } }
+@media (min-width: 900px) and (hover: hover) {
+  .guitar { gap: 12px; }
+  .guitar button { border-radius: 0; height: 61px; box-shadow: inset 0 0 0 1.5px var(--blue), 0 0 0 4px var(--tile), 0 14px 26px -8px var(--shadow); }
+  .guitar .play { width: auto; display: flex; align-items: center; gap: 10px; padding: 0 24px 0 20px; font: 600 18.5px/1 var(--body); }
+  .guitar .play::after { content: 'Музыка'; }
+  .guitar.on .play::after { content: 'Пауза'; }
+  .guitar .play svg { width: 24px; height: 24px; }
+  .guitar .next { width: 61px; }
+  .guitar .next svg { width: 18px; height: 18px; }
+  .guitar .now { padding: .6em .9em; }
+}
 @media (max-width: 560px) { .guitar .now { display: none !important; } }
 </style>
 <!-- Yandex.Metrika counter -->
@@ -1013,7 +1023,7 @@ show('all'); knit(false); tick();
   a.addEventListener('error', () => set(false));
   /* прячется только у подвала (там ссылки и авторы музыки), посреди страницы всегда видна */
   const foot = document.querySelector('footer');
-  if (foot) new IntersectionObserver(es => es.forEach(e => box.classList.toggle('away', e.isIntersecting))).observe(foot);
+  if (foot) new IntersectionObserver(es => es.forEach(e => box.classList.toggle('away', e.isIntersecting)), { rootMargin: '0px 0px -40% 0px' }).observe(foot);
 })();
 </script>
 <script>
