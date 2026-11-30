@@ -56,7 +56,6 @@
           "hex": "#6B2737",
           "photo": "/img/catalog-bag-bordeaux-studio.jpg",
           "extra": [
-            "/img/catalog-bag-bordeaux-v2.jpg",
             "/img/catalog-bag-bordeaux-2.jpg"
           ]
         }
@@ -258,7 +257,7 @@
       "group": "sewn",
       "status": "available",
       "price": "2 000 ₽",
-      "photo": "/img/catalog-phone-bag-sasha.jpg",
+      "photo": "/img/catalog-phone-bag-sasha-2.jpg",
       "text": "Компактная сумка из шнура с карманом и длинным ремешком. Можно выбрать цвет.",
       "material": "хлопковый шнур, шитьё на машинке",
       "size": "около 18 × 12 см, ремешок 120 см",
@@ -266,7 +265,7 @@
         {
           "name": "жёлтый",
           "hex": "#E3A92B",
-          "photo": "/img/catalog-phone-bag-sasha.jpg",
+          "photo": "/img/catalog-phone-bag-sasha-2.jpg",
           "extra": [
             "/img/catalog-phone-bag.jpg"
           ]
