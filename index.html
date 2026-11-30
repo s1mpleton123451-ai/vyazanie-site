@@ -187,8 +187,8 @@ dialog.view[open] { opacity: 1; scale: 1; translate: 0 0; }
 @starting-style { dialog.view[open] { opacity: 0; scale: .97; translate: 0 10px; } }
 dialog.view::backdrop { background: rgba(31, 63, 94, .6); }
 .view-in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
-.view-photo { background: var(--d) 0 0 / 80px; }
-.view-photo img { width: 100%; height: 100%; max-height: calc(100dvh - 24px); object-fit: cover; aspect-ratio: 3 / 4; }
+.view-photo { background: #f6ece0; display: grid; place-items: center; }
+.view-photo img { width: 100%; height: 100%; max-height: calc(100dvh - 24px); object-fit: contain; aspect-ratio: 3 / 4; }
 .view-info { position: relative; display: flex; flex-direction: column; padding: clamp(28px, 4vw, 52px) clamp(22px, 3.5vw, 46px) clamp(22px, 3vw, 34px); }
 .view-info .count { font-size: .85em; font-variant-numeric: tabular-nums; opacity: .8; }
 .view-info h3 { font-size: clamp(2rem, 3.6vw, 3rem); margin: .2em 0 .15em; }
@@ -204,6 +204,8 @@ dialog.view::backdrop { background: rgba(31, 63, 94, .6); }
 .view-top { position: sticky; top: 0; height: 0; z-index: 3; }
 dialog.view .x { position: absolute; top: 12px; right: 12px; }
 .view-extra { display: flex; gap: 8px; margin-top: 1em; }
+.any-color { margin: .7em 0 0; font-size: .9em; color: var(--navy); }
+.any-color a { color: var(--rose-text); text-decoration: underline; text-underline-offset: 3px; }
 .view-colors { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 1em; }
 .view-colors > div { display: flex; gap: 10px; }
 .view-colors button { width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: var(--c); cursor: pointer; box-shadow: 0 0 0 2px var(--tile), 0 0 0 3px var(--blue); transition: box-shadow .15s, transform .15s; }
@@ -220,7 +222,7 @@ dialog.view .x { position: absolute; top: 12px; right: 12px; }
 .view-extra button:hover img, .view-extra [aria-current] img { opacity: 1; }
 .view-extra [aria-current] img { border-width: 3px; }
 .view-extra .play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 20px; text-shadow: 0 1px 4px rgba(0,0,0,.5); line-height: 1; }
-.view-photo video { display: block; width: 100%; height: 100%; max-height: calc(100dvh - 24px); object-fit: cover; aspect-ratio: 3 / 4; }
+.view-photo video { display: block; width: 100%; height: 100%; max-height: calc(100dvh - 24px); object-fit: contain; aspect-ratio: 3 / 4; }
 
 /* первый экран: факты и действия */
 .facts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 1.2em 0 0; padding: 0; list-style: none; font-weight: 500; font-size: .95em; }
@@ -261,6 +263,21 @@ dialog.view .x { position: absolute; top: 12px; right: 12px; }
 .kinds input:checked + span b { background: var(--navy); color: var(--tile); box-shadow: 0 0 0 3px var(--tile); }
 .kinds input:focus-visible + span { outline: 3px dashed var(--rose); outline-offset: 5px; }
 .kinds label:active span { transform: scale(.9); }
+/* «Свой заказ» без плитки: светлые карточки, крупный рисунок сплошной линией, подпись снизу */
+.kinds span { background: #fffdf9; box-shadow: inset 0 0 0 1px var(--grout), 0 1px 0 var(--grout); grid-template-rows: 1fr auto; gap: 2px; padding: 8% 6% 9%; }
+.kinds .ic { width: 74%; padding: 0; background: none; box-shadow: none; justify-self: center; align-self: center; }
+.kinds b { font: 600 .92rem/1.15 var(--body); padding: 0; background: none; box-shadow: none; color: var(--navy); }
+.kinds input:checked + span { background: var(--yl, #fbe3ea); box-shadow: inset 0 0 0 2px var(--navy); transform: none; }
+.kinds input:checked + span b { background: none; color: var(--navy); box-shadow: none; }
+.kinds input:checked + span .ic { box-shadow: none; }
+.kinds label:active span { transform: scale(.97); }
+.ic .f, .ic .l, .ic .t, .ic .x { stroke-dasharray: none; }
+.kinds .ic { --sw: 1.6; }
+.swatch .orn { display: none; }
+.swatch div { background: #fffdf9; }
+.swatch .thing { inset: 10%; background: none; box-shadow: none; }
+.swatch .ic.big { width: 86%; }
+
 .maker { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 320px); gap: clamp(24px, 5vw, 70px); align-items: center; margin-top: clamp(26px, 4vh, 44px); }
 .maker fieldset { border: 0; padding: 0; margin: 0 0 1.5em; min-width: 0; }
 .maker legend { padding: 0; margin-bottom: .6em; font: italic 500 1.45em/1 var(--display); color: var(--rose-text); }
@@ -326,7 +343,7 @@ footer small { display: block; margin-top: 3em; font-size: .82em; opacity: .8; }
 /* наведение только там, где есть мышь: на телефоне после касания ничего не «залипает» */
 @media (hover: hover) and (pointer: fine) {
   .menu-btn:hover i { transform: rotate(180deg); }
-  .kinds label:hover input:not(:checked) + span { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--grout), 0 12px 18px -10px var(--shadow); }
+  .kinds label:hover input:not(:checked) + span { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--blue), 0 12px 18px -10px var(--shadow); }
   .band i:hover { transform: rotate(90deg) scale(.86); }
   .spool:hover { transform: translateY(-2px); background: var(--aqua); }
   .spool[aria-pressed="true"]:hover { background: var(--navy); }
@@ -382,8 +399,10 @@ footer small { display: block; margin-top: 3em; font-size: .82em; opacity: .8; }
   .view-nav { margin-left: 0; }
   .hero-act .go { flex: 1 1 100%; justify-content: center; }
   .maker, .about { grid-template-columns: 1fr; }
-  .kinds { gap: 6px; max-width: none; }
-  .kinds b { font-size: .88rem; padding: .25em .3em; }
+  .kinds { gap: 8px; max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kinds .ic { width: 58%; }
+  .kinds span { padding: 9% 5% 10%; }
+  .kinds b { font-size: .8rem; padding: 0; }
   .kinds span { gap: 4px; }
   .ic { width: 46%; padding: 5%; }
   .swatch { max-width: 130px; order: -1; }
@@ -789,6 +808,7 @@ function fill(keep) {
   view.innerHTML = `<div class="view-top"><button class="x" type="button" data-close aria-label="Закрыть">×</button></div><div class="view-in"><div class="view-photo" style="--d:${T[(cur + 1) % T.length]}">${mediaHtml(it, med[0])}</div>
     <div class="view-info">
       <p class="count">${pos + 1} из ${list.length}</p><h3>${esc(it.name)}</h3><p class="price">${priceText(pit)}${badge(it)}</p><p>${esc(it.text)}</p>
+      <p class="any-color">Исполнение возможно в любом цвете. Для этого <a href="${telegramUrl(`Здравствуйте, Александра! Хочу «${it.name}» в другом цвете: `)}" target="_blank" rel="noopener">напишите своё пожелание</a> в личные сообщения.</p>
       ${o ? `<div class="view-colors is-${o.kind}"><span>${o.title}: <b>${esc(cname)}</b></span><div role="radiogroup" aria-label="${o.title}">${cols.map((c, k) => `<button type="button" role="radio" data-col="${k}"${o.kind === 'color' ? ` style="--c:${esc(c.hex || '#ccc')}"` : ''} aria-label="${esc(c.name)}" title="${esc(c.name)}${c.price ? ' · ' + esc(c.price) : ''}" aria-checked="${k === col}">${o.kind === 'size' ? esc(c.name) : ''}</button>`).join('')}</div></div>` : ''}
       ${extra ? `<div class="view-extra">${extra}</div>` : ''}
       <dl class="spec">${it.material ? `<div><dt>Материал</dt><dd>${esc(it.material)}</dd></div>` : ''}${it.size ? `<div><dt>Размер</dt><dd>${esc(it.size)}</dd></div>` : ''}${it.color ? `<div><dt>Цвет</dt><dd>${esc(it.color)}</dd></div>` : ''}</dl>
@@ -881,7 +901,7 @@ const kinds = $('#kinds'), yarns = $('#yarns'), sw = $('#swatch'), said = $('#sa
 sw.innerHTML = '<i class="orn"></i><span class="thing"></span>';
 const orn = $('.orn', sw), thing = $('.thing', sw);
 let spin = 0;
-kinds.innerHTML = CONFIG.kinds.map(([a, b], i) => `<label><input type="radio" name="kind" value="${b}" data-n="${i}" ${i ? '' : 'checked'}><span style="--d:${T[i % T.length]}"><b>${a}</b>${icon(a)}</span></label>`).join('');
+kinds.innerHTML = CONFIG.kinds.map(([a, b], i) => `<label><input type="radio" name="kind" value="${b}" data-n="${i}" ${i ? '' : 'checked'}><span>${icon(a)}<b>${a}</b></span></label>`).join('');
 yarns.innerHTML = CONFIG.yarns.map(([n, c], i) => `<label title="${n}"><input type="radio" name="yarn" id="yarn${i}" value="${n}" data-c="${c}" aria-label="${n}" ${i === 4 ? 'checked' : ''}><span style="--c:${c}"></span></label>`).join('');
 function knit(turn) {
   const y = $('input[name=yarn]:checked'), k = $('input[name=kind]:checked'), c = y.dataset.c;
