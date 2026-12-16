@@ -24,6 +24,21 @@
   ],
   "items": [
     {
+      "name": "Сумка из шнура",
+      "group": "sewn",
+      "status": "available",
+      "price": "4 700 ₽",
+      "photo": "/img/bot/sumka-iz-shnura-12161100.jpg",
+      "text": "Необычная форма, плотная вязка, удобные ручки и магнитная застёжка. Вместительная и стильная модель на каждый день.",
+      "material": "",
+      "size": "",
+      "extra": [
+        "/img/bot/sumka-iz-shnura-12161100-2.jpg",
+        "/img/bot/sumka-iz-shnura-12161100-3.jpg",
+        "/img/bot/sumka-iz-shnura-12161100-4.jpg"
+      ]
+    },
+    {
       "name": "Серый кардиган",
       "group": "knit",
       "status": "order",
