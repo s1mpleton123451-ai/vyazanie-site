@@ -24,6 +24,16 @@
   ],
   "items": [
     {
+      "name": "Корзина «Цветочная поляна» XL",
+      "group": "sewn",
+      "status": "available",
+      "price": "5 000 ₽",
+      "photo": "/img/bot/korzina-cvetochnaya-polyana-xl-12181420.jpg",
+      "text": "Корзина из шнура с крышкой, украшенная вязаными цветочками. Подходит для хранения вещей и декора дома. Ручная работа 🌼",
+      "material": "",
+      "size": ""
+    },
+    {
       "name": "Серьги «Орхидея»",
       "group": "knit",
       "status": "order",
